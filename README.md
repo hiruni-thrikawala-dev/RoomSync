@@ -95,19 +95,35 @@ GET /room/{roomCode} – Get room details
 ### Roommates
 POST /roommates – Add roommates to a room
 
-### Tasks
-POST /tasks – Create a new task
+### Tasks & Chores
+- `POST /tasks` – Create a new chore task (supports title, description, category, priority, roomCode, frequency, day)
+- `GET /tasks?roomCode={code}` – List chores for a room
+- `GET /tasks/{id}` – Get chore details
+- `PUT /tasks/{id}` – Update chore
+- `DELETE /tasks/{id}` – Delete chore
 
-Get /task{id} - Get task details
-
-### RotaTasks
-POST /rotatasks – Create a new rota for a task
+### Chore Rotation Routine & Scheduling Engine
+- `POST /rooms/{roomCode}/rotate` – Run dynamic rotation routine for a room (decides which member does which task on when over the next 14 days)
+- `POST /rooms/{roomCode}/auto-assign` – Auto-assign pending chores using preference & load matching
+- `GET /rooms/{roomCode}/schedule-summary` – Workload distribution statistics (pending, completed, neglected per roommate)
+- `POST /routine/run` – Trigger automated background routine across all rooms (marks overdue as neglected, replenishes upcoming schedules)
 
 ### Assignments
-POST /assignments – Assign a new task to an assignee
+- `GET /assignments?roomCode={code}` – Get all assignments
+- `GET /assignments/room/{roomCode}` – Get assignments for a specific room
+- `GET /assignments/user/{userId}` – Get assignments for a specific roommate
+- `PATCH /assignments/{id}/status` – Update chore assignment status (`Completed`, `Pending`, `Neglected`)
+- `DELETE /assignments/{id}` – Delete assignment
+
+### RotaTasks (Rule-based Rotations)
+- `POST /rota` – Create a rota rule and generate schedule
+- `GET /rotas` – List all rota rules
+- `GET /rotas/{id}/current` – View current assignee for a rota
 
 ### Expenses
-POST /expenses – Add a new expense
+- `POST /expense` – Add a new expense
+- `GET /expenses` – Get all expenses
+- `DELETE /expense/{id}` – Delete expense
 
 ## Testing
 
